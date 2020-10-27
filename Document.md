@@ -129,4 +129,85 @@ hs.removeQuery('a'); // Page's hash -> #hello?c=p&t=o
 hs.removeQuery(['a', 't']); // Page's hash -> #hello?c=p
 ```
 
-Updating ...
+
+## Have (Check for existence)
+> You imagine the page's hash is `#hello?a=b&c=d&t=o`.
+
+### `.have(str string) : boolean` Check for hash existence
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// have action
+console.log(hs.have()); // true
+console.log(hs.have('llo')); // true
+console.log(hs.have('?')); // true
+console.log(hs.have('?!')); // false
+```
+
+### `.haveValue(str string) : boolean` Check for hash value existence
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// have action
+console.log(hs.haveValue()); // true
+console.log(hs.haveValue('llo')); // true
+console.log(hs.haveValue('s')); // false
+console.log(hs.haveValue('o')); // true
+```
+
+### `.haveQuery(queriesName string|array) : boolean` Check for hash query existence
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// have action
+console.log(hs.haveQuery()); // true
+console.log(hs.haveQuery('a')); // true
+console.log(hs.haveQuery('h')); // false
+console.log(hs.haveQuery(['a', 'c'])); // true
+```
+
+## Clear (Clear all parts of hash)
+> You imagine the page's hash is `#hello?a=b&c=d`.
+
+### `.clear(clearSharp boolean = true) : boolean` Clear all page's hash
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// clear action
+hs.clear(); // Page's hash -> (nothing)
+hs.clear(false); // Page's hash -> #
+```
+
+### `.clearValue() : boolean` Clear page's hash value
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// clear action
+hs.clearValue(); // Page's hash -> #?a=b&c=d
+```
+
+### `.clearQuery() : boolean` Clear page's hash query
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// clear action
+hs.clearQuery(); // Page's hash -> #hello
+```
+
+## Add
+> You imagine the page's hash is `#hello?a=b&c=d&q`.
+
+### `.add(str string) : boolean` Add a string to page's hash
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// add action
+hs.add('simple'); // Page's hash -> #hello?a=b&c=d&qsimple
+```
