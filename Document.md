@@ -211,3 +211,111 @@ const hs = new Hash.lib();
 // add action
 hs.add('simple'); // Page's hash -> #hello?a=b&c=d&qsimple
 ```
+
+### `.addValue(str string) : boolean` Add a value to page's hash
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// add action
+hs.addValue('simple'); // Page's hash -> #hellosimple?a=b&c=d&q
+```
+
+### `.addQuery(queries object) : boolean` Add some queries to page's hash
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// add action
+hs.addQuery({
+    e : 'f',
+    g : 'v'
+}); // Page's hash -> #hello?a=b&c=d&q&e=f&g=v
+```
+
+### `.updateQuery(queryName string, newValue string) : boolean` Update query value
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// update action
+hs.updateQuery('a', 'new'); // Page's hash -> #hello?a=new&c=d&q
+```
+
+## Is (evaluate)
+> You imagine the page's hash is `#hello?a=b&c=p`.
+
+### `.is(str string) : boolean` Check page's hash
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// is action
+console.log(hs.is('va')); // false
+console.log(hs.is('hello?a=new&c=d&q')); // true
+console.log(hs.is('hello?a')); // false
+```
+
+### `.isValue(str string) : boolean` Check page's hash value
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// is action
+console.log(hs.isValue('va')); // false
+console.log(hs.isValue('hello')); // true
+```
+
+### `.isQuery(queryName string, str string) : boolean` Check page's hash query
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// is action
+console.log(hs.isQuery('a', 'h')); // false
+console.log(hs.isQuery('a', 'b')); // true
+```
+
+
+## Lock
+> After using this function you can't change page's hash anymore.
+> You imagine the page's hash is `#hello?a=b`.
+
+### `.lock() : boolean` Lock the page's hash
+```javascript
+// calling hash library
+const hs = new Hash.lib();
+
+// lock
+hs.lock();
+
+// try for change page's hash
+hs.set('new value'); // Page's hash -> #hello?a=b (old value)
+hs.add('pc'); // Page's hash -> #hello?a=b (old value)
+hs.remove('l'); // Page's hash -> #hello?a=b (old value)
+```
+
+# Event
+To listen and record `hashchange` and load page.
+
+### `Hash.event(listeners string, func function) : void`
+- `load` : when page's hash loaded
+- `change` : when page's hash changed
+```javascript
+/ /load
+Hash.event('load', function () {
+    alert('Page loaded with this hash value: ' + window.location.HashModule.lib.get());
+});
+
+// change
+Hash.event('change', function () {
+    alert('Page\'s hash changed to: ' + window.location.HashModule.lib.get());
+});
+```
+> You can use `,` between listeners to reach more than 1 listener.
+```javascript
+Hash.event('load, change', function () {
+    alert('Page\'s hash is: ' + window.location.HashModule.lib.get());
+});
+```
+
