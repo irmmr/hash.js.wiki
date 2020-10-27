@@ -93,7 +93,7 @@ console.log(hs.getQuery(['a', 'c'])); // Object {a:"b",c:"p"}
 ## Remove
 > You imagine the page's hash is `#hello?a=b&c=p&t=o`.
 
-### `.remove(str string|array) : boolean` Remove some parts/words/chars of page's hash
+### `.remove(str string|array) : boolean` Remove some parts/words/chars
 ```javascript
 // calling hash library
 const hs = new Hash.lib();
@@ -105,7 +105,7 @@ hs.remove('o'); // Page's hash -> #hell?a=b&c=p&t=
 hs.remove(['l', '?', '&', '=']); // Page's hash -> #heoabcpto
 ```
 
-### `.removeValue(str string|array) : boolean` Remove some parts/words/chars of page's hash value
+### `.removeValue(str string|array) : boolean` Remove some values
 ```javascript
 // calling hash library
 const hs = new Hash.lib();
@@ -117,7 +117,7 @@ hs.removeValue('o'); // Page's hash -> #hell
 hs.removeValue(['l', 'o']); // Page's hash -> #he
 ```
 
-### `.removeQuery(queriesName string|array) : boolean` Remove some queries of page's hash query
+### `.removeQuery(queriesName string|array) : boolean` Remove some queries
 ```javascript
 // calling hash library
 const hs = new Hash.lib();
@@ -128,3 +128,5 @@ hs.removeQuery('a'); // Page's hash -> #hello?c=p&t=o
 // remove more words
 hs.removeQuery(['a', 't']); // Page's hash -> #hello?c=p
 ```
+
+Updating ...
